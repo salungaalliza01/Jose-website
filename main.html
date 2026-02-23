@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Website Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ── COLOR PALETTE ─────────────────────────────────────────────
+       #0D1B2A  Deep Navy      — primary background
+       #1A2E45  Slate Navy     — card/section backgrounds
+       #2563EB  Vivid Blue     — accent / links / highlights
+       #E8C96D  Warm Gold      — headings / decorative
+       #F0F4F8  Off-white      — body text
+       #94A3B8  Muted Steel    — secondary text
+    ──────────────────────────────────────────────────────────────── */
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:      #0D1B2A;
+      --slate:     #1A2E45;
+      --blue:      #2563EB;
+      --gold:      #E8C96D;
+      --light:     #F0F4F8;
+      --muted:     #94A3B8;
+      --radius:    12px;
+      --transition: 0.3s ease;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--navy);
+      color: var(--light);
+      line-height: 1.7;
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--navy); }
+    ::-webkit-scrollbar-thumb { background: var(--blue); border-radius: 3px; }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 999;
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      padding: 1rem 2rem;
+      background: rgba(13, 27, 42, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(37, 99, 235, 0.2);
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: color var(--transition);
+      padding: 0.25rem 0;
+      position: relative;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 2px;
+      background: var(--gold);
+      transition: width var(--transition);
+    }
+
+    nav a:hover { color: var(--gold); }
+    nav a:hover::after { width: 100%; }
+
+    /* ── HERO / HEADER ── */
+    #home {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 7rem 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #home::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: 
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(37,99,235,0.15) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 40% at 80% 80%, rgba(232,201,109,0.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .school-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: rgba(26, 46, 69, 0.8);
+      border: 1px solid rgba(232, 201, 109, 0.3);
+      border-radius: 50px;
+      padding: 0.5rem 1.25rem;
+      margin-bottom: 2rem;
+      font-size: 0.8rem;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+    }
+
+    .hero-img-wrapper {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      border: 3px solid var(--gold);
+      overflow: hidden;
+      margin: 0 auto 1.5rem;
+      box-shadow: 0 0 40px rgba(232, 201, 109, 0.2);
+    }
+
+    .hero-img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-label {
+      font-size: 0.85rem;
+      color: var(--blue);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    h1.hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 5vw, 3.2rem);
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1.1;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-desc {
+      max-width: 560px;
+      color: var(--muted);
+      font-size: 1rem;
+      margin: 0 auto 2rem;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--blue);
+      color: #fff;
+      padding: 0.75rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.03em;
+      transition: transform var(--transition), box-shadow var(--transition);
+      box-shadow: 0 4px 20px rgba(37, 99, 235, 0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(37, 99, 235, 0.6);
+    }
+
+    /* ── WORK IMMERSION BANNER ── */
+    .insights {
+      position: relative;
+      min-height: 320px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .insights-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('IMG/building_img.jpg');
+      background-size: cover;
+      background-position: center;
+      filter: brightness(0.35);
+      transition: transform 0.6s ease;
+    }
+
+    .insights:hover .insights-bg { transform: scale(1.03); }
+
+    .insights-content {
+      position: relative;
+      text-align: center;
+      padding: 3rem 2rem;
+    }
+
+    .insights-content h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.5);
+    }
+
+    .insights-content p {
+      color: var(--muted);
+      margin-top: 0.5rem;
+      font-size: 1rem;
+    }
+
+    /* ── SECTION COMMONS ── */
+    section.Accomplishments {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-divider {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue), var(--gold));
+      border-radius: 2px;
+      margin-bottom: 2rem;
+    }
+
+    /* ── CARD ── */
+    .card {
+      background: var(--slate);
+      border: 1px solid rgba(37, 99, 235, 0.15);
+      border-radius: var(--radius);
+      padding: 2rem;
+      margin-bottom: 2rem;
+      transition: box-shadow var(--transition), transform var(--transition);
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+    }
+
+    /* ── CV SECTION ── */
+    .CurriculumVitae h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: var(--gold);
+      margin-bottom: 0.25rem;
+    }
+
+    .CurriculumVitae h4.name {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--light);
+    }
+
+    .CurriculumVitae h5.desc {
+      color: var(--blue);
+      font-weight: 400;
+      font-size: 0.95rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .CurriculumVitae p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* ── CAREER / TOOLS LISTS ── */
+    .career h4,
+    .Tools-Software h4,
+    .Education h4,
+    .certificate h4,
+    .Letter h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--gold);
+      margin-bottom: 1.25rem;
+    }
+
+    .career ul,
+    .Tools-Software ul {
+      list-style: none;
+    }
+
+    .career ul li,
+    .Tools-Software ul li {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      padding: 1.25rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .career ul li:last-child,
+    .Tools-Software ul li:last-child { border-bottom: none; }
+
+    .career ul li p,
+    .Tools-Software ul li p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .tool-icon {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      flex-shrink: 0;
+      border-radius: 8px;
+    }
+
+    .tool-screenshot {
+      width: 100%;
+      max-width: 480px;
+      border-radius: var(--radius);
+      margin-top: 0.75rem;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    /* ── EDUCATION ── */
+    .Education p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .edu-level {
+      color: var(--blue);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: block;
+      margin-top: 1rem;
+    }
+
+    .edu-school { color: var(--light); font-weight: 500; }
+
+    /* ── CERTIFICATE ── */
+    .certificate img {
+      width: 100%;
+      max-width: 700px;
+      border-radius: var(--radius);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+      border: 1px solid rgba(232, 201, 109, 0.2);
+    }
+
+    /* ── APPLICATION LETTER ── */
+    .Letter img {
+      width: 100%;
+      max-width: 700px;
+      border-radius: var(--radius);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+    }
+
+    /* ── CONTACT / SOCIAL ── */
+    #contact {
+      background: var(--slate);
+      border-top: 1px solid rgba(37,99,235,0.2);
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+
+    #contact h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    #contact p { color: var(--muted); margin-bottom: 2rem; }
+
+    .social-links {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    /* ── SOCIAL CARD ── */
+    .social-card {
+      position: relative;
+      width: 980px;
+      height: 440px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+      border: 1px solid rgba(37,99,235,0.4);
+      transition: transform var(--transition), box-shadow var(--transition);
+      background: var(--navy);
+      flex-shrink: 0;
+    }
+
+    .social-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 36px rgba(37,99,235,0.4);
+      border-color: var(--blue);
+    }
+
+    /* Thumbnail always behind overlay */
+    .social-card-thumb {
+      position: absolute;
+      inset: 0;
+      background-size: contain;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    /* Overlay hides thumb by default, fades on hover */
+    .social-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(13, 27, 42, 1);
+      transition: opacity 0.3s ease;
+    }
+
+    .social-card:hover .social-card-overlay { opacity: 0; }
+
+    /* Label visible by default, hidden on hover */
+    .social-card-label {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      color: var(--light);
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: opacity 0.3s ease;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .social-card-label .social-emoji { font-size: 2rem; }
+    .social-card:hover .social-card-label { opacity: 0; }
+
+    /* ── FULLSCREEN LIGHTBOX ── */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(0,0,0,0.93);
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-out;
+      animation: lbFadeIn 0.3s ease;
+    }
+
+    .lightbox.open { display: flex; }
+
+    @keyframes lbFadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 92vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: var(--radius);
+      box-shadow: 0 30px 100px rgba(0,0,0,0.9);
+      animation: lbScaleIn 0.35s cubic-bezier(0.22,1,0.36,1);
+      pointer-events: none;
+    }
+
+    @keyframes lbScaleIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to   { transform: scale(1);   opacity: 1; }
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 1rem;
+      right: 1.5rem;
+      font-size: 2.2rem;
+      color: #fff;
+      cursor: pointer;
+      opacity: 0.6;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 10000;
+      line-height: 1;
+    }
+
+    .lightbox-close:hover { opacity: 1; transform: scale(1.15); }
+
+    .social-link { display: none; }
+
+    .contact-info {
+      margin-top: 2.5rem;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+
+    .contact-item { color: var(--muted); font-size: 0.9rem; }
+    .contact-item span { color: var(--light); font-weight: 500; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy);
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--muted);
+      font-size: 0.8rem;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-up { animation: fadeUp 0.7s ease both; }
+    .delay-1 { animation-delay: 0.15s; }
+    .delay-2 { animation-delay: 0.3s; }
+    .delay-3 { animation-delay: 0.45s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      nav { gap: 1rem; font-size: 0.8rem; }
+      section.Accomplishments { padding: 3rem 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#accomplishments">Accomplishments</a>
+    <a href="#services">Products & Services</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <!-- HERO -->
+  <header id="home">
+    <div class="school-badge fade-up">
+      🏫 Gingoog City Comprehensive National High School &nbsp;·&nbsp; Republic of the Philippines
+    </div>
+
+    <div class="hero-img-wrapper fade-up delay-1">
+      <!-- Replace with your actual photo if available -->
+      <img src="IMG/pfp.jpg" alt="Jose Abraham Lincoln Jay L. Saligumba" onerror="this.style.display='none'">
+    </div>
+
+    <p class="hero-label fade-up delay-1">Portfolio · 2026</p>
+    <h1 class="hero-name fade-up delay-2">Jose Abraham Lincoln<br>Jay L. Saligumba</h1>
+    <p class="hero-desc fade-up delay-2">
+      Web Developer · Software Developer · Database Administrator<br>
+      I invite you to explore my portfolio and contact me at your convenience if you are interested in discussing potential opportunities within your organization.
+    </p>
+    <a href="#accomplishments" class="btn-primary fade-up delay-3">View My Work</a>
+  </header>
+
+  <!-- WORK IMMERSION BANNER -->
+  <section class="insights">
+    <div class="insights-bg"></div>
+    <div class="insights-content">
+      <h4>Work Immersion</h4>
+      <p>Hands-on training in real-world IT environments</p>
+    </div>
+  </section>
+
+  <!-- ACCOMPLISHMENTS -->
+  <section class="Accomplishments" id="accomplishments">
+
+    <!-- CURRICULUM VITAE -->
+    <div class="card CurriculumVitae">
+      <h3>Curriculum Vitae</h3>
+      <h4 class="name">Jose Abraham Lincoln Jay L. Saligumba</h4>
+      <h5 class="desc">Web Developer &nbsp;·&nbsp; Software Developer &nbsp;·&nbsp; Database Administrator</h5>
+      <div class="section-divider"></div>
+      <p>
+        A <strong style="color:var(--light)">Web Developer</strong> designs, develops, and maintains responsive and user-friendly websites using HTML, CSS, JavaScript, and modern frameworks. A <strong style="color:var(--light)">Software Developer</strong> builds, tests, and maintains software systems using languages like Java, C#, Python, or C++, delivering scalable and reliable applications. A <strong style="color:var(--light)">Database Administrator (DBA)</strong> manages database systems to ensure data integrity, security, availability, and performance.
+      </p>
+    </div>
+
+    <!-- CAREER HISTORY -->
+    <div class="card career">
+      <h4>Career History</h4>
+      <div class="section-divider"></div>
+      <ul>
+        <li>
+          <span style="font-size:1.5rem">🎓</span>
+          <div>
+            <p>As an aspiring IT professional, I gained practical experience through academic projects, school-based activities, and hands-on training.</p>
+            <img src="IMG/photo.jpg" alt="Academic experience" class="tool-screenshot" onerror="this.style.display='none'">
+          </div>
+        </li>
+        <li>
+          <span style="font-size:1.5rem">💻</span>
+          <div>
+            <p>During my work immersion and project-based learning, I developed responsive websites using HTML, CSS, and basic JavaScript, focusing on clean design and user-friendly interfaces.</p>
+            <img src="IMG/code.png" alt="Web development" class="tool-screenshot" onerror="this.style.display='none'">
+          </div>
+        </li>
+        <li>
+          <span style="font-size:1.5rem">⚙️</span>
+          <div>
+            <p>I also created simple software applications as part of coursework, applying programming concepts, debugging code, and improving system functionality.</p>
+            <img src="IMG/database2.png" alt="Software development" class="tool-screenshot" onerror="this.style.display='none'">
+          </div>
+        </li>
+        <li>
+          <span style="font-size:1.5rem">🧑‍💻</span>
+          <div>
+            <p>In addition, I worked with basic database management using MySQL — designing tables, managing data entries, and performing queries and backups. These experiences helped me build a strong foundation while improving my problem-solving skills, teamwork, and attention to detail.</p>
+            <img src="IMG/database.png" alt="Database work" class="tool-screenshot" onerror="this.style.display='none'">
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- TOOLS & SOFTWARE -->
+    <div class="card Tools-Software" id="services">
+      <h4>Tools &amp; Software</h4>
+      <div class="section-divider"></div>
+      <ul>
+        <li>
+          <img src="IMG/notepad_logo.jpg" alt="Notepad++ logo" class="tool-icon">
+          <div>
+            <p>I used <strong style="color:var(--light)">Notepad++</strong> as my primary code editor for writing HTML, CSS, JavaScript, and other programming languages — appreciated for its user-friendly interface and useful extensions.</p>
+            <img src="IMG/notepad.jpg" alt="Notepad++ screenshot" class="tool-screenshot">
+          </div>
+        </li>
+        <li>
+          <img src="IMG/xampp_logo.jpg" alt="XAMPP logo" class="tool-icon">
+          <div>
+            <p>For local server and database management, I used <strong style="color:var(--light)">XAMPP</strong>, which allowed me to run Apache and MySQL to test web applications locally and manage data efficiently.</p>
+            <img src="IMG/xampp.jpg" alt="XAMPP screenshot" class="tool-screenshot">
+          </div>
+        </li>
+        <li>
+          <img src="IMG/chrome_logo.jpg" alt="Chrome logo" class="tool-icon">
+          <div>
+            <p>I used <strong style="color:var(--light)">Google Chrome</strong> for testing, debugging, and inspecting website elements using developer tools, along with Git for basic version control to track project changes.</p>
+			<img src="IMG/google.png" alt="google screenshot" class="tool-screenshot">
+		  </div>
+        </li>
+		 <li>
+          <img src="IMG/js.png" alt="Java logo" class="tool-icon">
+          <div>
+            <p>I used <strong style="color:var(--light)">JavaScript</strong> for a versatile, high-level programming language and a core technology of the World Wide Web, alongside HTML and CSS.</p>
+			<img src="IMG/javascript.jpg" alt="java screenshot" class="tool-screenshot">
+		  </div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- EDUCATIONAL ATTAINMENT -->
+    <div class="card Education">
+      <h4>Educational Attainment</h4>
+      <div class="section-divider"></div>
+      <span class="edu-level">College</span>
+      <p class="edu-school">University of Science and Technology of Southern Philippines</p>
+      <p>Bachelor of Science in Information Technology<br>
+         Major in Computer Software Engineering<br>
+         Claro M. Recto Avenue, Lapasan, Cagayan de Oro &nbsp;·&nbsp; SY: 2026–2031</p>
+
+      <span class="edu-level">Secondary</span>
+      <p class="edu-school">Gingoog City Comprehensive National High School</p>
+      <p>National Highway, Gingoog City, Misamis Oriental &nbsp;·&nbsp; SY: 2020–2026</p>
+
+      <span class="edu-level">Elementary</span>
+      <p class="edu-school">Don Restituto Baol Central School</p>
+      <p>National Highway, Gingoog City, Misamis Oriental &nbsp;·&nbsp; SY: 2014–2020</p>
+    </div>
+
+   
+    <div class="card certificate">
+      <h4>Certificate</h4>
+      <div class="section-divider"></div>
+      <img src="IMG/certificate.jpg" alt="Certificate of Completion">
+    </div>
+
+
+    <div class="card Letter">
+      <h4>Letterhead &amp; Proposal</h4>
+      <div class="section-divider"></div>
+      <img src="IMG/application.jpg" alt="Application Letter">
+    </div>
+
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h4>Get In Touch</h4>
+    <p>Interested in hiring me? Reach out through any platform below.</p>
+
+    <div class="social-links">
+
+      <!-- Facebook -->
+      <div class="social-card" onclick="openLightbox('IMG/1.png')">
+        <div class="social-card-thumb" style="background-image: url('IMG/1.png')"></div>
+        <div class="social-card-overlay"></div>
+        <div class="social-card-label"><span class="social-emoji">📘</span>Facebook</div>
+      </div>
+
+      <!-- YouTube -->
+      <div class="social-card" onclick="openLightbox('IMG/2.png')">
+        <div class="social-card-thumb" style="background-image: url('IMG/2.png')"></div>
+        <div class="social-card-overlay"></div>
+        <div class="social-card-label"><span class="social-emoji">▶️</span>YouTube</div>
+      </div>
+
+      <!-- X (Twitter) -->
+      <div class="social-card" onclick="openLightbox('IMG/3.png')">
+        <div class="social-card-thumb" style="background-image: url('IMG/3.png')"></div>
+        <div class="social-card-overlay"></div>
+        <div class="social-card-label"><span class="social-emoji">🐦</span>X (Twitter)</div>
+      </div>
+
+      <!-- Instagram -->
+      <div class="social-card" onclick="openLightbox('IMG/4.png')">
+        <div class="social-card-thumb" style="background-image: url('IMG/4.png')"></div>
+        <div class="social-card-overlay"></div>
+        <div class="social-card-label"><span class="social-emoji">📸</span>Instagram</div>
+      </div>
+
+      <!-- Google -->
+      <div class="social-card" onclick="openLightbox('IMG/5.png')">
+        <div class="social-card-thumb" style="background-image: url('IMG/5.png')"></div>
+        <div class="social-card-overlay"></div>
+        <div class="social-card-label"><span class="social-emoji">🔍</span>Google</div>
+      </div>
+
+    </div>
+
+    <!-- LIGHTBOX -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+      <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+      <img id="lightbox-img" src="" alt="Social preview">
+    </div>
+
+    <div class="contact-info">
+      <div class="contact-item">📍 Address: <span>Brgy. 19 J Fernandez St., Gingoog City, Misamis Oriental</span></div>
+      <div class="contact-item">📞 Phone: <span>63+ 955-467-7585</span></div>
+      <div class="contact-item">✉️ Email: <span><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="4923263a2c3a2825202e3c242b287e092e24282025672a2624">[email&#160;protected]</a></span></div>
+    </div>
+  </section>
+  <foot>
